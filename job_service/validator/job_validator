@@ -1,0 +1,52 @@
+const joi = require("joi")
+
+exports.recruit_vali = (data) => {                         
+    const schema = joi.object({
+            job_title: joi.string().trim().pattern(/^[A-Za-z\s]+$/).required().messages({
+                "any.required": "JOB_TITLE is required",
+                "string.pattern.base": "JOB_TITLE can only contain alphabets"
+            }),
+             location: joi.string().trim().pattern(/^[A-Za-z\s]+$/).required().messages({
+                "any.required": "LOCATION is required",
+                "string.pattern.base": "LOCATION must only contain alphabets"
+            }),
+            description: joi.string().trim().required().messages({
+                    "any.required": "DESCRIPTION is required"
+            })
+    })
+    return schema.validate(data,{abortEarly: false});
+}
+
+exports.page_vali = (data) =>{                                                
+    const schema = joi.object({
+            offset: joi.number().integer().required().messages({
+                    "any.required": "Offset is required",
+                    "number.integer": "Offset must contain interger",
+                    "number.base": "Offset must be number"
+            }),
+            limit: joi.number().integer().min(5).default(5).messages({
+                    "number.base": "Limit must be number",
+                    "number.integer": "limit must be integer"
+            }),
+            search: joi.string().allow("")
+    })
+    return schema.validate(data,{abortEarly: false});
+}
+
+exports.updatejo = (data) =>{
+        const schema = joi.object({
+
+               job_title: joi.string().trim().pattern(/^[A-Za-z\s]+$/).required().messages({
+                         "any.required": "JOB_TITLE is required",
+                         "string.pattern.base": "JOB_TITLE must only have  alphabets"
+                }),
+                location: joi.string().pattern(/^[A-Za-z\s]+$/).required().messages({
+                        "any.required": "LOCATION is required",
+                        "string.pattern.base": "LOCATION must only contain alphabets"
+                }),
+                description: joi.string().trim().required().messages({
+                       "any.required": "DESCRIPTION is required"
+                })
+        })
+         schema.validate(data, { abortEarly: false })
+}

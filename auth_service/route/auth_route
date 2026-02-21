@@ -1,0 +1,17 @@
+const express = require("express");
+const router = express.Router();
+const control = require("../controller/regis_control");
+const middleware = require("../middleware/auth_middleware");
+
+
+
+router.post("/register",control.regis_post);
+router.post("/login",control.login_auth);
+//router.put("/update-email",middleware,control.updateEmail)
+//console.log(typeof control.updateEmail);
+
+router.put("/update-email", middleware.authMiddleware, control.updateEmail);
+
+
+module.exports = router;
+
